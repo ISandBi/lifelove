@@ -15,7 +15,10 @@ Revisar el documento maestro, decidir qué se mantiene y qué cambia, y dejar li
 - `tools/costes.py`
 
 ## Archivos modificados
-Ninguno (repositorio vacío al empezar).
+`04-riesgos-y-decisiones.md` (ADR-09) y este informe.
+
+## Añadido después
+`documentation/06-ruta-sin-costes.md` y `game/web-prototype/` (servidor Node autoritativo con `npm test`).
 
 ## Decisiones tomadas
 Ninguna definitiva. Las ADR-01 a ADR-08 están como **propuesta**.
@@ -27,27 +30,24 @@ Ninguna definitiva. Las ADR-01 a ADR-08 están como **propuesta**.
 | `tools/costes.py`, dos escenarios | Coincide con la tabla de costes |
 | Sintaxis de los 7 diagramas Mermaid | Válida (solo sintaxis; no se vio cómo los dibuja GitHub) |
 
+| Prototipo `game/web-prototype`, `npm test` (Node 22) | 6 comprobaciones pasan: dos jugadores, velocidad limitada, misma posición, lámpara por distancia, sala llena y entrada inválida, salas aisladas |
+
 **No probado:** nada de Unreal, Pixel Streaming, nube ni red. Los precios y datos de versiones vienen de búsquedas web de hoy y no se contrastaron con las consolas de los proveedores.
 
 ## Errores pendientes
-- No confirmé si existe L4 en alguna región de México (AWS o Google). Hay que mirar la consola.
+- No confirmé si existe L4 en alguna región de México (AWS o Google). Hay que mirar la consola (ya no es prioritario sin nube).
 - El esquema usa RLS, que solo protege si la API usa un rol sin privilegios especiales.
 - Falta decidir qué pasa con recuerdos compartidos al borrar una cuenta.
 
-## Preguntas para ti
-1. **PC de desarrollo:** sistema operativo, GPU (modelo y VRAM), RAM y espacio libre. Define si UE 5.8 y el compilado del motor son posibles y si la Fase 1 se hace en local.
-2. **Presupuesto** mensual para pruebas en nube, y si tienes cuenta de AWS o Google con cuota de GPU.
-3. **Dónde viven los dos jugadores** (ciudades). Determina la región a probar.
-4. **Modelo de negocio previsto** (gratis, suscripción, precio). Con el coste actual esto decide si el proyecto es viable.
-5. **Equipo:** ¿trabajas solo? ¿quién hará arte y animación?
-6. **Cómo prefieres trabajar:** entiendo que quieres ver los avances en el repositorio. Si prefieres, como en otros proyectos tuyos, escribir tú las piezas centrales y que yo revise y explique, lo adaptamos desde la Fase 1.
+## Respuestas recibidas (2026-12-17)
+Sin pagos; jugadores en cualquier lugar; idea para entretener, sin plan de negocio; desarrollo en solitario; quiere que yo suba todo el código. No dio datos de su PC.
 
 ## Próxima tarea
-Con tus respuestas, ajusto las ADR y empiezo la Fase 1: proyecto Unreal base con personaje, movimiento replicado y dos clientes en un servidor dedicado.
+Cliente web con three.js para el prototipo `game/web-prototype`: apartamento en bloques, dos jugadores, lámpara. Requiere que confirmes ADR-09.
 
 ## Instrucciones para continuar
 ```bash
 git clone https://github.com/ISandBi/lifelove.git
 cd lifelove
 ```
-Lee `documentation/00-revision.md` y responde las preguntas. Después dime "Fase 1".
+Lee `documentation/06-ruta-sin-costes.md`. Para probar el servidor: `cd game/web-prototype && npm install && npm test`.

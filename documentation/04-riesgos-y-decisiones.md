@@ -33,3 +33,6 @@ P = probabilidad, I = impacto (A alto, M medio, B bajo). Son juicios iniciales, 
 | ADR-08 | Sin Kubernetes ni colas en el MVP | propuesta | un script y el orquestador bastan |
 
 "Propuesta" pasa a "aceptada" cuando tú la confirmes.
+
+## Cambio del 2026-12-17: sin costes
+| ADR-09 | Ruta principal: web nativa con servidor autoritativo; Unreal y la nube de GPU quedan en pausa | propuesta | ver [ruta sin costes](06-ruta-sin-costes.md) |

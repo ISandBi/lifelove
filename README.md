@@ -12,7 +12,8 @@ Videojuego social cooperativo en 3D para parejas que viven separadas. Se renderi
 4. [Costes](documentation/03-costes.md)
 5. [Riesgos y decisiones](documentation/04-riesgos-y-decisiones.md)
 6. [Roadmap, tareas y pruebas](documentation/05-roadmap-y-pruebas.md)
-7. [Continuidad](documentation/CONTINUIDAD.md): dónde vamos y qué sigue
+7. [Ruta sin costes](documentation/06-ruta-sin-costes.md): el plan realista con cero gasto
+8. [Continuidad](documentation/CONTINUIDAD.md): dónde vamos y qué sigue
 
 ## Obtener los avances
 
@@ -27,6 +28,7 @@ git pull                                            # después
 documentation/            análisis y diseño
 persistence/postgresql/   borrador del esquema y su prueba
 tools/                    calculadora de costes
+game/web-prototype/       servidor autoritativo de prueba (Node)
 ```
 
 Las demás carpetas (`backend/`, `frontend/`, `game/`, `infrastructure/`) se crean cuando tengan contenido.
