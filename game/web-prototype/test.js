@@ -44,6 +44,16 @@ await wait(100);
 assert.equal(a.state.lamp, true);
 console.log('OK: lámpara aceptada de cerca y A la ve encendida');
 
+// Un mueble bloquea el paso (el árbol está en x -3.8, z -2.8)
+const e = await open('sala3'); await wait(150);
+// apunta al centro del árbol: sin colisión acabaría pasando por su centro (a ~1.2 m más allá)
+e.send(JSON.stringify({ t: 'input', dx: -1.8, dz: -2.8 })); await wait(1500);
+const { x: ex, z: ez } = e.state.players[1];
+const inTree = Math.abs(ex + 3.8) < 0.7 && Math.abs(ez + 2.8) < 0.7;
+assert.ok(!inTree && Math.hypot(ex + 3.8, ez + 2.8) < 2.2, `atravesó el árbol: ${ex}, ${ez}`);
+console.log('OK: el árbol bloquea el paso, posición', ex, ez);
+e.close();
+
 // Tercera persona rechazada; mensajes basura no tumban el servidor
 const c = await open('sala1'); await wait(150);
 assert.equal(c.closeCode, 4001);

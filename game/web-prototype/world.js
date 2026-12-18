@@ -1,9 +1,12 @@
 // Lógica autoritativa del mundo, sin red: se puede probar sola.
+import { BOUNDS, LAMP, OBSTACLES, PLAYER_RADIUS } from './client/layout.js';
+export { BOUNDS };
 export const TICK_HZ = 20;
 export const MAX_SPEED = 3; // unidades por segundo
-export const BOUNDS = { minX: -5, maxX: 5, minZ: -4, maxZ: 4 }; // el apartamento
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const blocked = (x, z) => OBSTACLES.some((o) =>
+  Math.abs(x - o.cx) < o.hx + PLAYER_RADIUS && Math.abs(z - o.cz) < o.hz + PLAYER_RADIUS);
 
 export class World {
   constructor() {
@@ -29,15 +32,18 @@ export class World {
   // El cliente pide usar la lámpara; el servidor comprueba la distancia.
   useLamp(slot) {
     const p = this.players.get(slot);
-    if (!p || Math.hypot(p.x - 0, p.z - (-4)) > 2) return false; // lámpara en (0,-4)
+    if (!p || Math.hypot(p.x - LAMP.x, p.z - LAMP.z) > 2) return false;
     this.lamp = !this.lamp;
     return true;
   }
 
   step(dt) {
     for (const p of this.players.values()) {
-      p.x = clamp(p.x + p.dx * MAX_SPEED * dt, BOUNDS.minX, BOUNDS.maxX);
-      p.z = clamp(p.z + p.dz * MAX_SPEED * dt, BOUNDS.minZ, BOUNDS.maxZ);
+      // se mueve por ejes separados para deslizar junto a los muebles
+      const nx = clamp(p.x + p.dx * MAX_SPEED * dt, BOUNDS.minX, BOUNDS.maxX);
+      if (!blocked(nx, p.z)) p.x = nx;
+      const nz = clamp(p.z + p.dz * MAX_SPEED * dt, BOUNDS.minZ, BOUNDS.maxZ);
+      if (!blocked(p.x, nz)) p.z = nz;
     }
     this.tick++;
   }

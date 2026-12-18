@@ -34,6 +34,9 @@ Ninguna definitiva. Las ADR-01 a ADR-08 están como **propuesta**.
 
 | Cliente three.js: dos pestañas de Chrome contra el servidor local, con capturas | Cada una se ve como jugador 1 y 2, se mueven y la lámpara se enciende en ambas; solo se probó en un Chrome con renderizado por software |
 
+| Cliente visual v2 (PBR, sombras, bloom, muebles con colisión, cámara orbitable), 2 y 1 pestañas de Chrome con capturas, y modo `calidad=baja` | Carga sin errores y se ve como se espera; **sin medir FPS reales** (renderizado por software) |
+| `npm test` con colisión contra el árbol | 8 comprobaciones pasan |
+
 **No probado:** nada de Unreal, Pixel Streaming, nube ni red. Los precios y datos de versiones vienen de búsquedas web de hoy y no se contrastaron con las consolas de los proveedores.
 
 ## Errores pendientes

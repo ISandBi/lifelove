@@ -8,7 +8,11 @@ import { World, TICK_HZ } from './world.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
 // Carpetas públicas: solo el cliente y el build de three.js
-const ROOTS = { '/vendor/three/': path.join(here, 'node_modules/three/build'), '/': path.join(here, 'client') };
+const ROOTS = {
+  '/vendor/three-addons/': path.join(here, 'node_modules/three/examples/jsm'),
+  '/vendor/three/': path.join(here, 'node_modules/three/build'),
+  '/': path.join(here, 'client'),
+};
 
 function serveStatic(req, res) {
   const url = new URL(req.url, 'http://x').pathname;

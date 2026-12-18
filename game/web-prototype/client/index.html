@@ -3,16 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MISTLETOE — prototipo</title>
+<title>MISTLETOE — A Life Together</title>
 <link rel="icon" href="data:,">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1620; font-family: system-ui, sans-serif; }
-  #hud { position: fixed; top: 12px; left: 12px; color: #f3e9dc; background: #0008; padding: 8px 12px; border-radius: 8px; font-size: 14px; line-height: 1.5; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d1a; font-family: "Segoe UI", system-ui, sans-serif; }
+  #hud { position: fixed; top: 14px; left: 14px; color: #f6ead9; background: rgba(20,14,24,.55); backdrop-filter: blur(8px);
+         border: 1px solid rgba(255,225,180,.18); padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.55; max-width: 330px; }
+  #hud b { color: #ffd98a; }
+  #hint { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); color: #fff2d6; background: rgba(20,14,24,.6);
+          padding: 8px 18px; border-radius: 999px; font-size: 15px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  #title { position: fixed; top: 14px; right: 18px; color: #ffe7bd; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
 </style>
-<script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js" } }</script>
+<script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three-addons/" } }</script>
 </head>
 <body>
 <div id="hud">Conectando…</div>
+<div id="title">Mistletoe</div>
+<div id="hint">Pulsa <b>E</b> para usar la lámpara</div>
 <script type="module" src="/main.js"></script>
 </body>
 </html>
