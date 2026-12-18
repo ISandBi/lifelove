@@ -1,7 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { WebSocketServer } from 'ws';
 import { World, TICK_HZ } from './world.js';
 
@@ -61,7 +61,7 @@ export function startServer(port = 8080) {
   return { close: () => { clearInterval(timer); wss.close(); httpServer.close(); } };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   startServer(Number(process.env.PORT) || 8080);
   console.log('Abre http://localhost:' + (process.env.PORT || 8080) + '/?room=demo en dos pestañas');
 }
