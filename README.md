@@ -28,7 +28,7 @@ git pull                                            # después
 documentation/            análisis y diseño
 persistence/postgresql/   borrador del esquema y su prueba
 tools/                    calculadora de costes
-game/web-prototype/       servidor autoritativo de prueba (Node)
+game/web-prototype/       prototipo jugable en el navegador (Node + three.js)
 ```
 
 Las demás carpetas (`backend/`, `frontend/`, `game/`, `infrastructure/`) se crean cuando tengan contenido.

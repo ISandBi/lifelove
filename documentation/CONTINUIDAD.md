@@ -30,7 +30,9 @@ Ninguna definitiva. Las ADR-01 a ADR-08 están como **propuesta**.
 | `tools/costes.py`, dos escenarios | Coincide con la tabla de costes |
 | Sintaxis de los 7 diagramas Mermaid | Válida (solo sintaxis; no se vio cómo los dibuja GitHub) |
 
-| Prototipo `game/web-prototype`, `npm test` (Node 22) | 6 comprobaciones pasan: dos jugadores, velocidad limitada, misma posición, lámpara por distancia, sala llena y entrada inválida, salas aisladas |
+| Servidor `game/web-prototype`, `npm test` (Node 22) | 6 comprobaciones pasan: dos jugadores, velocidad limitada, misma posición, lámpara por distancia, sala llena y entrada inválida, salas aisladas |
+
+| Cliente three.js: dos pestañas de Chrome contra el servidor local, con capturas | Cada una se ve como jugador 1 y 2, se mueven y la lámpara se enciende en ambas; solo se probó en un Chrome con renderizado por software |
 
 **No probado:** nada de Unreal, Pixel Streaming, nube ni red. Los precios y datos de versiones vienen de búsquedas web de hoy y no se contrastaron con las consolas de los proveedores.
 
@@ -43,7 +45,7 @@ Ninguna definitiva. Las ADR-01 a ADR-08 están como **propuesta**.
 Sin pagos; jugadores en cualquier lugar; idea para entretener, sin plan de negocio; desarrollo en solitario; quiere que yo suba todo el código. No dio datos de su PC.
 
 ## Próxima tarea
-Cliente web con three.js para el prototipo `game/web-prototype`: apartamento en bloques, dos jugadores, lámpara. Requiere que confirmes ADR-09.
+Publicar el prototipo gratis para jugar a distancia (hay que revisar condiciones de hosting) y empezar a sustituir los bloques por mejores modelos y animaciones. Sigue pendiente que confirmes ADR-09.
 
 ## Instrucciones para continuar
 ```bash

@@ -1,9 +1,32 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import { World, TICK_HZ } from './world.js';
 
+const here = path.dirname(fileURLToPath(import.meta.url));
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
+// Carpetas públicas: solo el cliente y el build de three.js
+const ROOTS = { '/vendor/three/': path.join(here, 'node_modules/three/build'), '/': path.join(here, 'client') };
+
+function serveStatic(req, res) {
+  const url = new URL(req.url, 'http://x').pathname;
+  const prefix = Object.keys(ROOTS).find((p) => url.startsWith(p));
+  const rel = url === '/' ? 'index.html' : url.slice(prefix.length);
+  const file = path.resolve(ROOTS[prefix], rel);
+  // evita salir de la carpeta (../)
+  if (!file.startsWith(ROOTS[prefix] + path.sep) || !TYPES[path.extname(file)]) { res.writeHead(404).end(); return; }
+  fs.readFile(file, (err, data) => {
+    if (err) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] }).end(data);
+  });
+}
+
 export function startServer(port = 8080) {
   const rooms = new Map(); // código de sala -> {world, sockets: Map(slot, ws)}
-  const wss = new WebSocketServer({ port, maxPayload: 1024 });
+  const httpServer = http.createServer(serveStatic).listen(port);
+  const wss = new WebSocketServer({ server: httpServer, maxPayload: 1024 });
 
   wss.on('connection', (ws, req) => {
     const room = new URL(req.url, 'http://x').searchParams.get('room') || '';
@@ -35,10 +58,10 @@ export function startServer(port = 8080) {
     }
   }, 1000 / TICK_HZ);
 
-  return { close: () => { clearInterval(timer); wss.close(); } };
+  return { close: () => { clearInterval(timer); wss.close(); httpServer.close(); } };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   startServer(Number(process.env.PORT) || 8080);
-  console.log('Mundo en ws://localhost:' + (process.env.PORT || 8080) + '/?room=demo');
+  console.log('Abre http://localhost:' + (process.env.PORT || 8080) + '/?room=demo en dos pestañas');
 }

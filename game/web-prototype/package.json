@@ -2,6 +2,12 @@
   "name": "mistletoe-world-prototype",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.js", "test": "node test.js" },
-  "dependencies": { "ws": "^8.18.0" }
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "ws": "^8.18.0"
+  }
 }
