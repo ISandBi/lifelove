@@ -1,0 +1,20 @@
+# secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# .NET y web
+bin/
+obj/
+node_modules/
+.next/
+
+# Unreal (generado)
+game/**/Binaries/
+game/**/Intermediate/
+game/**/Saved/
+game/**/DerivedDataCache/
+*.sln
+.vs/
