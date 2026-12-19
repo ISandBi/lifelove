@@ -46,7 +46,7 @@ export function startServer(port = 8080) {
     ws.on('message', (raw) => {
       let m; try { m = JSON.parse(raw); } catch { return; }
       if (m.t === 'input') r.world.setInput(slot, m.dx, m.dz);
-      else if (m.t === 'lamp') ws.send(JSON.stringify({ t: 'lamp', ok: r.world.useLamp(slot) }));
+      else if (m.t === 'use') { const id = r.world.use(slot); ws.send(JSON.stringify({ t: 'use', ok: !!id, id })); }
     });
     ws.on('close', () => {
       r.sockets.delete(slot); r.world.leave(slot);

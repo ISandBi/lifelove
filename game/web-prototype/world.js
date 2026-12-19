@@ -1,17 +1,17 @@
 // Lógica autoritativa del mundo, sin red: se puede probar sola.
-import { BOUNDS, LAMP, OBSTACLES, PLAYER_RADIUS } from './client/layout.js';
+import { BOUNDS, COLLIDERS, INTERACTABLES, PLAYER_RADIUS } from './client/layout.js';
 export { BOUNDS };
 export const TICK_HZ = 20;
 export const MAX_SPEED = 3; // unidades por segundo
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-const blocked = (x, z) => OBSTACLES.some((o) =>
+const blocked = (x, z) => COLLIDERS.some((o) =>
   Math.abs(x - o.cx) < o.hx + PLAYER_RADIUS && Math.abs(z - o.cz) < o.hz + PLAYER_RADIUS);
 
 export class World {
   constructor() {
     this.players = new Map(); // slot -> {x, z, dx, dz}
-    this.lamp = false;
+    this.on = Object.fromEntries(INTERACTABLES.map((i) => [i.id, i.on]));
     this.tick = 0;
   }
   join(slot) {
@@ -29,12 +29,18 @@ export class World {
     p.dz = dz * k;
   }
 
-  // El cliente pide usar la lámpara; el servidor comprueba la distancia.
-  useLamp(slot) {
+  // El cliente pide "usar lo que tenga más cerca"; el servidor comprueba la distancia.
+  use(slot) {
     const p = this.players.get(slot);
-    if (!p || Math.hypot(p.x - LAMP.x, p.z - LAMP.z) > 2) return false;
-    this.lamp = !this.lamp;
-    return true;
+    if (!p) return null;
+    let best = null, bd = Infinity;
+    for (const it of INTERACTABLES) {
+      const d = Math.hypot(p.x - it.x, p.z - it.z);
+      if (d <= it.r && d < bd) { best = it; bd = d; }
+    }
+    if (!best) return null;
+    this.on[best.id] = !this.on[best.id];
+    return best.id;
   }
 
   step(dt) {
@@ -51,7 +57,7 @@ export class World {
   snapshot() {
     return {
       tick: this.tick,
-      lamp: this.lamp,
+      on: this.on,
       players: Object.fromEntries([...this.players].map(([s, p]) => [s, { x: +p.x.toFixed(3), z: +p.z.toFixed(3) }])),
     };
   }

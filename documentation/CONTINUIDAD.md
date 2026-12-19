@@ -37,6 +37,8 @@ Ninguna definitiva. Las ADR-01 a ADR-08 están como **propuesta**.
 | Cliente visual v2 (PBR, sombras, bloom, muebles con colisión, cámara orbitable), 2 y 1 pestañas de Chrome con capturas, y modo `calidad=baja` | Carga sin errores y se ve como se espera; **sin medir FPS reales** (renderizado por software) |
 | `npm test` con colisión contra el árbol | 8 comprobaciones pasan |
 
+| Casa completa (5 habitaciones, 44 piezas de muro, 7 puertas, 7 ventanas) y personajes nuevos: `npm test` (12 comprobaciones, incluido pasar de una habitación a otra) y capturas de Chrome de cada habitación, de los dos personajes de cerca, y de la tele y el monitor encendidos | Sin errores de JavaScript; **FPS sin medir** (renderizado por software); no se vio en una GPU real ni en Windows |
+
 **No probado:** nada de Unreal, Pixel Streaming, nube ni red. Los precios y datos de versiones vienen de búsquedas web de hoy y no se contrastaron con las consolas de los proveedores.
 
 ## Errores pendientes
@@ -48,7 +50,7 @@ Ninguna definitiva. Las ADR-01 a ADR-08 están como **propuesta**.
 Sin pagos; jugadores en cualquier lugar; idea para entretener, sin plan de negocio; desarrollo en solitario; quiere que yo suba todo el código. No dio datos de su PC.
 
 ## Próxima tarea
-Publicar el prototipo gratis para jugar a distancia (hay que revisar condiciones de hosting) y empezar a sustituir los bloques por mejores modelos y animaciones. Sigue pendiente que confirmes ADR-09.
+(Hecho: casa completa y personajes más detallados.) Publicar el prototipo gratis para jugar a distancia (hay que revisar condiciones de hosting) y empezar a sustituir los bloques por mejores modelos y animaciones. Sigue pendiente que confirmes ADR-09.
 
 ## Instrucciones para continuar
 ```bash
